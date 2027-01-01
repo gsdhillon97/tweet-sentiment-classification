@@ -1,0 +1,14 @@
+# Restricted course inputs: the SemEval tweets, Twitter stopword list and
+# course lexicons may not be distributed publicly. Keep them local.
+data/
+nltk_data/
+
+# Experiment outputs. results/private/ holds tweet text and error examples.
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
