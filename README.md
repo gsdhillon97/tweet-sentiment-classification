@@ -99,6 +99,8 @@ On these features, the feature engineering moved NLTK Naive Bayes by 6.7 dev poi
 │   ├── evaluation.py         stratified folds, precision/recall/F1, confusion matrices
 │   ├── experiments.py        feature-set specs and the parallel job runner
 │   └── sklearn_models.py     scikit-learn classifiers on the same features (own sparse conversion)
+├── data/
+│   └── stopwords_twitter.txt 156-word stop list used by the stop-word pipelines
 ├── report/
 │   └── Dhillon_Gurdip_IST_664_Final_Project_Report.pdf
 └── assets/                   figures from the report
@@ -106,17 +108,18 @@ On these features, the feature engineering moved NLTK Naive Bayes by 6.7 dev poi
 
 ## Data and reproduction
 
-**The course data is not included.** The assignment prohibits public distribution of the course Twitter data, so this repository holds only code, the report and aggregate results. The `.gitignore` keeps `data/`, `nltk_data/` and `results/` out of version control.
+**The tweet data is not included.** The assignment prohibits public distribution of the course Twitter data, and SemEval originally released only tweet IDs because of Twitter's terms. This repository therefore holds the code, the report, aggregate results and the stop-word list (`data/stopwords_twitter.txt`). The `.gitignore` keeps every other file under `data/`, plus `nltk_data/` and `results/`, out of version control.
 
 To rerun the experiments you need authorized copies of these inputs, placed relative to `run_all.py`:
 
 ```text
 data/semeval/downloaded-tweeti-b-dist.tsv        SemEval-2014 Task 9B training tweets
 data/semeval/downloaded-tweeti-b.dev.dist.tsv    SemEval-2014 Task 9B dev tweets
-data/stopwords_twitter.txt                       156-word Twitter stop list
 data/lexicons/subjclueslen1-HLTEMNLP05.tff       MPQA Subjectivity lexicon
-data/lexicons/liwcdic2007.dic                    LIWC 2007 dictionary
+data/lexicons/liwcdic2007.dic                    LIWC 2007 dictionary (licensed; not redistributable)
 ```
+
+Each TSV row has four tab-separated fields: tweet ID, user ID, label (`"positive"`, `"negative"`, `"neutral"`, `"objective"` or `"objective-OR-neutral"`) and tweet text. Rows whose text is `Not Available` are skipped.
 
 Then, from the repository root in an activated Python environment:
 

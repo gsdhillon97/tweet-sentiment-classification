@@ -1,6 +1,8 @@
-# Restricted course inputs: the SemEval tweets, Twitter stopword list and
-# course lexicons may not be distributed publicly. Keep them local.
-data/
+# Restricted course inputs: the SemEval tweet files, course lexicons and the
+# POS cache (which holds tweet tokens) may not be distributed publicly.
+# Only the generic stop-word list is tracked.
+data/*
+!data/stopwords_twitter.txt
 nltk_data/
 
 # Experiment outputs. results/private/ holds tweet text and error examples.
@@ -12,3 +14,7 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
